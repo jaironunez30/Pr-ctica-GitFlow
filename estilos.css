@@ -1,38 +1,522 @@
-/* ================================================================
-   estilos.css — Hoja de estilos compartida del proyecto
-   ================================================================
-   INSTRUCCIONES:
-   - Este fichero es COMÚN a todas las páginas del proyecto.
-   - Todos los miembros del equipo añadirán sus estilos aquí.
-   - Marcad cada sección con comentarios para tener un código organizado. 
-   Por ejemplo como sigue a continuación, pero se puede modificar para adaptarse
-   a vuestras necesidades
-   ================================================================ */
-/* ----------------------------------------------------------------
-   1. ESTILOS GENERALES
-   ---------------------------------------------------------------- */
+/* =============================================
+   KAYDY CAIN - Hoja de estilos principal
+   Proyecto GitFlow - Entornos de Desarrollo
+   ============================================= */
 
-/* TODO: Añadir estilos generales (fuente, colores base, márgenes...) */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
+/* --- Variables globales --- */
+:root {
+  --color-fondo: #0a0a0a;
+  --color-fondo-2: #111111;
+  --color-fondo-card: #181818;
+  --color-acento: #e8c547;
+  --color-acento-hover: #f0d46a;
+  --color-texto: #e8e8e8;
+  --color-texto-suave: #888888;
+  --color-borde: #2a2a2a;
+  --fuente-titulo: 'Bebas Neue', cursive;
+  --fuente-cuerpo: 'Barlow', sans-serif;
+  --radio: 4px;
+  --sombra: 0 4px 24px rgba(0, 0, 0, 0.6);
+  --transicion: all 0.25s ease;
+}
 
-/* ----------------------------------------------------------------
-   2. CABECERA Y NAVEGACIÓN 
-   ---------------------------------------------------------------- */
+/* --- Reset y base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-/* ----------------------------------------------------------------
-   3. PIE DE PÁGINA (footer)
-   ---------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
 
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 100vh;
+}
 
-/* ----------------------------------------------------------------
-   6. ESTILOS ESPECÍFICOS DE CADA PÁGINA
-      (añadir una subsección por cada página del equipo)
-   ---------------------------------------------------------------- */
+img {
+  max-width: 100%;
+  display: block;
+}
 
-/* --- Página: index.html --- */
+a {
+  color: var(--color-acento);
+  text-decoration: none;
+  transition: var(--transicion);
+}
 
+a:hover {
+  color: var(--color-acento-hover);
+}
 
-/* --- Página: xxxxxx.html --- */
+/* --- Cabecera y navegación --- */
+header {
+  background-color: #000;
+  border-bottom: 2px solid var(--color-acento);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
 
-/* --- Página:  xxxxxx.html --- */
+.nav-logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  color: var(--color-acento);
+  letter-spacing: 2px;
+}
+
+.nav-logo span {
+  color: var(--color-texto);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul li a {
+  color: var(--color-texto);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: var(--transicion);
+}
+
+nav ul li a:hover,
+nav ul li a.activo {
+  color: var(--color-acento);
+  border-bottom-color: var(--color-acento);
+}
+
+/* --- Hero --- */
+.hero {
+  background-color: #000;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(232, 197, 71, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 1;
+  letter-spacing: 4px;
+  color: var(--color-texto);
+  position: relative;
+}
+
+.hero-titulo span {
+  color: var(--color-acento);
+}
+
+.hero-subtitulo {
+  font-size: 1.1rem;
+  color: var(--color-texto-suave);
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.hero-descripcion {
+  max-width: 600px;
+  margin: 1.5rem auto 0;
+  color: var(--color-texto-suave);
+  font-size: 1rem;
+}
+
+/* --- Contenedor principal --- */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* --- Secciones con título --- */
+.seccion-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 2.8rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.25rem;
+  color: var(--color-texto);
+}
+
+.seccion-titulo span {
+  color: var(--color-acento);
+}
+
+.seccion-linea {
+  width: 60px;
+  height: 3px;
+  background-color: var(--color-acento);
+  margin-bottom: 2.5rem;
+}
+
+/* --- Cards genéricas --- */
+.card {
+  background-color: var(--color-fondo-card);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: var(--transicion);
+}
+
+.card:hover {
+  border-color: var(--color-acento);
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+}
+
+.card-cuerpo {
+  padding: 1.25rem;
+}
+
+.card-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: var(--color-texto);
+  margin-bottom: 0.25rem;
+}
+
+.card-subtitulo {
+  color: var(--color-acento);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.card-texto {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* --- Grid de álbumes (galería) --- */
+.grid-albumes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.album-portada {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background-color: #222;
+}
+
+.album-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-titulo);
+  font-size: 3rem;
+  color: var(--color-acento);
+  letter-spacing: 2px;
+}
+
+/* --- Grid de fotos --- */
+.grid-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.foto-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+  aspect-ratio: 4/3;
+  background-color: #181818;
+  border: 1px solid var(--color-borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #141414 0%, #1e1e1e 100%);
+  padding: 1rem;
+  text-align: center;
+}
+
+.foto-placeholder svg {
+  opacity: 0.3;
+  margin-bottom: 0.25rem;
+}
+
+/* --- Línea de tiempo (bio) --- */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-acento), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.45rem;
+  top: 0.4rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-acento);
+  border: 2px solid var(--color-fondo);
+}
+
+.timeline-anyo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  color: var(--color-acento);
+  letter-spacing: 2px;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-titulo {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-texto);
+  margin-bottom: 0.25rem;
+}
+
+.timeline-descripcion {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* --- Sección destacada (banner) --- */
+.banner-dato {
+  background: linear-gradient(135deg, #111 0%, #1a1a0a 100%);
+  border: 1px solid var(--color-acento);
+  border-radius: var(--radio);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.banner-numero {
+  font-family: var(--fuente-titulo);
+  font-size: 4rem;
+  color: var(--color-acento);
+  line-height: 1;
+}
+
+.banner-etiqueta {
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+/* --- Grid de datos (stats) --- */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+/* --- Tag / etiqueta de género --- */
+.tag {
+  display: inline-block;
+  background-color: rgba(232, 197, 71, 0.1);
+  color: var(--color-acento);
+  border: 1px solid rgba(232, 197, 71, 0.3);
+  border-radius: 2px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0.2rem;
+}
+
+/* --- Tabla de canciones --- */
+.tabla-canciones {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla-canciones th {
+  text-align: left;
+  color: var(--color-texto-suave);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-canciones td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.tabla-canciones tr:hover td {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.tabla-canciones .num {
+  color: var(--color-texto-suave);
+  width: 2rem;
+}
+
+/* --- Sección con fondo alternativo --- */
+.seccion-alt {
+  background-color: var(--color-fondo-2);
+  padding: 4rem 0;
+}
+
+/* --- Pie de página --- */
+footer {
+  background-color: #000;
+  border-top: 2px solid var(--color-borde);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--color-acento);
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.footer-nav a {
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transicion);
+}
+
+.footer-nav a:hover {
+  color: var(--color-acento);
+}
+
+.footer-copy {
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+/* --- Utilidades --- */
+.texto-acento { color: var(--color-acento); }
+.texto-suave { color: var(--color-texto-suave); }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 1rem;
+  }
+
+  nav ul li a {
+    font-size: 0.75rem;
+  }
+
+  .nav-logo {
+    font-size: 1.4rem;
+  }
+
+  .hero {
+    padding: 3rem 1rem;
+  }
+
+  .grid-albumes {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .grid-fotos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  nav ul {
+    display: none;
+  }
+
+  .grid-fotos {
+    grid-template-columns: 1fr;
+  }
+}
