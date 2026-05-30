@@ -479,6 +479,67 @@ footer {
 .mb-1 { margin-bottom: 1rem; }
 .mb-2 { margin-bottom: 2rem; }
 
+/* --- Clases de texto semántico --- */
+.nombre-destacado {
+  color: var(--color-texto);
+}
+
+.nombre-acento {
+  color: var(--color-acento);
+}
+
+/* --- Párrafos con ancho máximo y color suave --- */
+.parrafo-intro {
+  color: var(--color-texto-suave);
+  max-width: 720px;
+  font-size: 1.05rem;
+}
+
+.parrafo-suave {
+  color: var(--color-texto-suave);
+}
+
+.parrafo-generos {
+  color: var(--color-texto-suave);
+  max-width: 680px;
+}
+
+/* --- Contenedor sin padding vertical (dentro de seccion-alt) --- */
+.contenedor-sin-padding-v {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* --- Subtítulo de subsección (h3 estilizado) --- */
+.subtitulo-seccion {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+  color: var(--color-texto);
+}
+
+/* --- Grid de dos columnas para la sección artista en blog --- */
+.grid-artista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* --- Grid de entradas de blog --- */
+.grid-blog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* --- Grid de colaboraciones --- */
+.grid-colaboraciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
 /* --- Responsive --- */
 @media (max-width: 768px) {
   nav ul {
@@ -508,6 +569,14 @@ footer {
 
   .grid-stats {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .grid-artista {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-blog {
+    grid-template-columns: 1fr;
   }
 }
 
