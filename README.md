@@ -1,26 +1,23 @@
 # 🌐 Proyecto Web con GitFlow
 
 ## 👥 Equipo
-(Indicar el nombre y apellidos de todos los miembros del equipo)
 
-- 
-- 
+- Jairo Núñez Nogueira
+- Alan Rodríguez Carreira
 - 
 - 
 
 ---
 
 ## 🎯 Tema del proyecto
-(Describir el tema elegido para la web: tienda, blog, portfolio, etc.)
-
----
+Hemos creado una página web acerca de un cantante español llamado "Kaydy Cain".
 
 ## 📁 Estructura del proyecto
 (Indicar qué páginas HTML habéis creado además del index.html)
 
 - index.html
-- 
-- 
+- blog.html
+- galeria.html
 - 
 
 ---
