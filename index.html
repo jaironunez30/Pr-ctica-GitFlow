@@ -1,70 +1,165 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="version" content="1.0.0">
-  <title>Mi Proyecto Web</title>
-  <!-- Hoja de estilos compartida por todas las páginas del proyecto -->
-  <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaydy Cain — Inicio</title>
+  <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
 
-  <!-- ============================================================
-       CABECERA Y MENÚ DE NAVEGACIÓN
-       - El menú debe enlazar a todas las páginas del proyecto
-       - Cada miembro del equipo añadirá su página aquí
-       ============================================================ -->
+  <!-- CABECERA -->
   <header>
-    <div class="header-contenido">
-      <h1 class="logo">Mi Proyecto</h1>
+    <div class="nav-container">
+      <div class="nav-logo">KAYDY<span>CAIN</span></div>
       <nav>
         <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <!-- AÑADIR AQUÍ los enlaces a las páginas del equipo -->
-          <!-- Ejemplo: <li><a href="about.html">Sobre nosotros</a></li> -->
-          <!-- Ejemplo: <li><a href="contacto.html">Contacto</a></li>  -->
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="galeria.html">Galería</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ============================================================
-       CONTENIDO PRINCIPAL
-       - Esta sección es el cuerpo de la página de inicio
-       - El equipo puede personalizar el contenido según el tema
-       ============================================================ -->
-  <main>
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-titulo">KAYDY <span>CAIN</span></h1>
+    <p class="hero-subtitulo">Daniel Gómez Carrero · Carabanchel, Madrid · 1990</p>
+    <p class="hero-descripcion">
+      Pionero del trap en España. Más de 300 canciones, más de una década en las calles y en las listas.
+    </p>
+  </section>
 
-    <!-- Sección de bienvenida -->
-    <section class="bienvenida">
-      <h2>Bienvenidos a nuestro proyecto</h2>
-      <p>
-        Esta es la página de inicio. El equipo puede personalizar este contenido
-        según el tema elegido para el proyecto.
-      </p>
-      <p>
-        <!-- MODIFICAR: Escribid aquí una breve descripción de vuestro proyecto -->
-        Descripción breve del proyecto...
-      </p>
-    </section>
+  <!-- PRESENTACIÓN -->
+  <section class="contenedor">
+    <h2 class="seccion-titulo">¿QUIÉN ES <span>KAYDY</span>?</h2>
+    <div class="seccion-linea"></div>
+    <p style="color: var(--color-texto-suave); max-width: 720px; font-size: 1.05rem; margin-bottom: 2rem;">
+      Daniel Gómez Carrero, conocido como <strong style="color: var(--color-texto);">Kaydy Cain</strong>,
+      nació el 12 de febrero de 1990 en el barrio de Carabanchel, Madrid. Su historia es la del artista
+      que transformó las calles en música: creció en un entorno humilde donde, según sus propias palabras,
+      "el barrio" lo marcó para siempre. Pasó de las esquinas a los escenarios gracias a la explosión
+      del trap en España a principios de la década de 2010.
+    </p>
+    <p style="color: var(--color-texto-suave); max-width: 720px; font-size: 1.05rem;">
+      Co-fundador del colectivo <strong style="color: var(--color-acento);">PXXR GVNG</strong> junto a
+      Yung Beef, Khaled y Steve Lean, ayudó a poner el trap español en el mapa mundial. Desde entonces
+      ha construido una carrera en solitario mezclando trap, reggaetón, bachata, salsa y R&B con un
+      estilo inconfundible.
+    </p>
 
-    <!-- Sección de tarjetas / destacados -->
-    <section class="tarjetas">
-      
-    </section>
-
-  </main>
-
-  <!-- ============================================================
-       PIE DE PÁGINA
-       - Información de contacto, créditos y enlaces secundarios
-       ============================================================ -->
-  <footer>
-    <div class="footer-contenido">
-      <p>&copy; 2026 Mi Proyecto &mdash; Desarrollado por</p>
-      <!-- AÑADIR: nombres del equipo, enlaces a redes sociales, etc. -->
+    <!-- Stats -->
+    <div class="grid-stats">
+      <div class="banner-dato">
+        <div class="banner-numero">+300</div>
+        <div class="banner-etiqueta">Canciones publicadas</div>
+      </div>
+      <div class="banner-dato">
+        <div class="banner-numero">2009</div>
+        <div class="banner-etiqueta">Inicio de carrera</div>
+      </div>
+      <div class="banner-dato">
+        <div class="banner-numero">29M</div>
+        <div class="banner-etiqueta">Reproducciones «Perdedores del Barrio»</div>
+      </div>
+      <div class="banner-dato">
+        <div class="banner-numero">+20</div>
+        <div class="banner-etiqueta">Proyectos discográficos</div>
+      </div>
     </div>
+  </section>
+
+  <!-- GÉNEROS -->
+  <section class="seccion-alt">
+    <div class="contenedor" style="padding-top: 0; padding-bottom: 0;">
+      <h2 class="seccion-titulo">GÉNEROS <span>MUSICALES</span></h2>
+      <div class="seccion-linea"></div>
+      <div>
+        <span class="tag">Trap</span>
+        <span class="tag">Reggaetón</span>
+        <span class="tag">Hip-Hop</span>
+        <span class="tag">R&B</span>
+        <span class="tag">Bachata</span>
+        <span class="tag">Salsa</span>
+        <span class="tag">Dancehall</span>
+        <span class="tag">Merengue</span>
+        <span class="tag">Neoperreo</span>
+      </div>
+      <p class="mt-2" style="color: var(--color-texto-suave); max-width: 680px;">
+        Influenciado por el hip-hop de Atlanta (Gucci Mane, Waka Flocka Flame) y por artistas de salsa
+        como Héctor Lavoe, Ray Barretto e Ismael Rivera, Kaydy Cain no se ata a un solo género.
+        Su música es el mestizaje urbano hecho arte.
+      </p>
+    </div>
+  </section>
+
+  <!-- DESTACADOS -->
+  <section class="contenedor">
+    <h2 class="seccion-titulo">TEMAS <span>DESTACADOS</span></h2>
+    <div class="seccion-linea"></div>
+
+    <table class="tabla-canciones">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Canción</th>
+          <th>Año</th>
+          <th>Género</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">01</td>
+          <td><strong>Perdedores del Barrio</strong></td>
+          <td class="texto-suave">2016</td>
+          <td><span class="tag">Trap</span></td>
+        </tr>
+        <tr>
+          <td class="num">02</td>
+          <td><strong>Muévelo</strong></td>
+          <td class="texto-suave">2017</td>
+          <td><span class="tag">Reggaetón</span></td>
+        </tr>
+        <tr>
+          <td class="num">03</td>
+          <td><strong>HPD</strong></td>
+          <td class="texto-suave">2016</td>
+          <td><span class="tag">Trap</span></td>
+        </tr>
+        <tr>
+          <td class="num">04</td>
+          <td><strong>Mentiroso</strong></td>
+          <td class="texto-suave">2019</td>
+          <td><span class="tag">Reggaetón</span></td>
+        </tr>
+        <tr>
+          <td class="num">05</td>
+          <td><strong>Calle Amor</strong></td>
+          <td class="texto-suave">2017</td>
+          <td><span class="tag">R&B</span></td>
+        </tr>
+        <tr>
+          <td class="num">06</td>
+          <td><strong>Como los Maestros</strong></td>
+          <td class="texto-suave">2016</td>
+          <td><span class="tag">Trap</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">KAYDY CAIN</div>
+    <nav class="footer-nav">
+      <a href="index.html">Inicio</a>
+      <a href="blog.html">Blog</a>
+      <a href="galeria.html">Galería</a>
+    </nav>
+    <p class="footer-copy">
+      Proyecto educativo · Práctica GitFlow · Entornos de Desarrollo
+    </p>
   </footer>
 
 </body>
